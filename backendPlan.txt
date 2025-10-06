@@ -1,0 +1,38 @@
+collections
+
+HeisenHack          documentsName-> team lead email -> contains team lead , member names , email , selection flag , remarks , mailSent ( bolean flag ) 
+	
+users
+documentName - >  email per participant :: contains participant name , email , teamLead email
+
+
+
+functions :
+
+user side:
+fetchParticipant(email passed by auth):  users-> get name , teamLead email
+fetchTeamDetails(teamLeadEmail):  HeisenHack -> doc = teamLeadEmail : 
+
+
+admin side :
+initialize user() : should initialize a user inside users collection . doc name = user mail id . each doc contains user name , email , TeamLead email 
+
+createTeam() : we pass all team details ( teamLead name , email , participants details , teamName , a selectio flag initially set to 2 , when 1 selected , when 0 rejected ).... Internally calls initialize user function to initialize alongside team creation.
+
+fetchTeams() : goes through HeisenHack collection and for all docs containing Selection flag as 1 or 2 , returns all member and lead name ,mailid , team name as array or objects ( each object contains details per team ) , 2 arrays returned one for 1 i,e selected teams , 2 i.e yet to review 
+
+fetchRejectedTeams(): returns array of objects similar to prev one but for rejected teams
+
+selectTeam(teamLeadMail) : flips Selection flag to 1 
+
+RejectTeam(teamLeadMail): flips selection flag to 0, also updates remarks 
+
+resetTeam(teamLeadMail) : resets selection flag to 2
+
+sendRejectionMail() : goes through all HeisenHack collection docs and checks for all those teams that were rejected ( selection flag = 0 ) if mailSent flag =0 , if 0 send a mail from a predefined templated to all team members and set flag 1
+can be used to hold back sending mails until review has been finished for all teams to avoid early result leaks 
+
+sendMail() : simple nodemailer function ( i think i already created in mailer.js or somewhere) to take mail details and send mail
+
+Need to create predefined mail template too 
+
