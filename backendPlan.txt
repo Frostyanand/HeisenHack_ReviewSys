@@ -23,9 +23,9 @@ fetchTeams() : goes through HeisenHack collection and for all docs containing Se
 
 fetchRejectedTeams(): returns array of objects similar to prev one but for rejected teams
 
-selectTeam(teamLeadMail) : flips Selection flag to 1 
+selectTeam(teamLeadMail) : flips Selection flag to 1 , also updates remarks (optional)
 
-RejectTeam(teamLeadMail): flips selection flag to 0, also updates remarks 
+RejectTeam(teamLeadMail): flips selection flag to 0, also updates remarks (compulsory)
 
 resetTeam(teamLeadMail) : resets selection flag to 2
 
@@ -35,4 +35,9 @@ can be used to hold back sending mails until review has been finished for all te
 sendMail() : simple nodemailer function ( i think i already created in mailer.js or somewhere) to take mail details and send mail
 
 Need to create predefined mail template too 
+
+
+updateLastRound(teamLeadMail) : go into HeisenHack , team doc - > set LastRound ;  internally called by send mail button
+
+
 
